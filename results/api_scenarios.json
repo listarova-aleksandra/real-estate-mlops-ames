@@ -34,7 +34,7 @@
         "fallback_used": false,
         "model": "catboost_default"
       },
-      "latency_ms": 8.641
+      "latency_ms": 15.036
     },
     {
       "name": "cold_start",
@@ -67,7 +67,7 @@
         "fallback_used": false,
         "model": "catboost_default"
       },
-      "latency_ms": 4.293
+      "latency_ms": 3.051
     },
     {
       "name": "changed_context",
@@ -100,7 +100,7 @@
         "fallback_used": false,
         "model": "catboost_default"
       },
-      "latency_ms": 4.555
+      "latency_ms": 2.655
     },
     {
       "name": "unknown_neighborhood",
@@ -135,7 +135,7 @@
         "fallback_used": false,
         "model": "catboost_default"
       },
-      "latency_ms": 4.245
+      "latency_ms": 2.659
     },
     {
       "name": "invalid_area",
@@ -176,7 +176,7 @@
           }
         ]
       },
-      "latency_ms": 1.413
+      "latency_ms": 0.849
     }
   ]
 }
