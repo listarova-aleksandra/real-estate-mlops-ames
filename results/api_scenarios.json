@@ -1,0 +1,182 @@
+{
+  "passed": 5,
+  "transport": "HTTP between Docker containers",
+  "offline_online_match": true,
+  "scenarios": [
+    {
+      "name": "standard",
+      "request": {
+        "property_id": 527108030,
+        "living_area_sqft": 2064,
+        "lot_area_sqft": 13128,
+        "year_built": 2005,
+        "overall_quality": 8,
+        "overall_condition": 5,
+        "full_bath": 2,
+        "half_bath": 1,
+        "bedrooms": 4,
+        "rooms": 7,
+        "garage_cars": 2.0,
+        "garage_area_sqft": 527.0,
+        "basement_area_sqft": 1074.0,
+        "neighborhood": "Gilbert",
+        "building_type": "1Fam",
+        "house_style": "2Story",
+        "kitchen_quality": "Gd",
+        "central_air": "Y"
+      },
+      "status": 200,
+      "response": {
+        "property_id": 527108030,
+        "predicted_price_usd": 257299.74,
+        "cold_start": false,
+        "unknown_categories": [],
+        "fallback_used": false,
+        "model": "catboost_default"
+      },
+      "latency_ms": 8.641
+    },
+    {
+      "name": "cold_start",
+      "request": {
+        "property_id": 9999999999,
+        "living_area_sqft": 2064,
+        "lot_area_sqft": 13128,
+        "year_built": 2005,
+        "overall_quality": 8,
+        "overall_condition": 5,
+        "full_bath": 2,
+        "half_bath": 1,
+        "bedrooms": 4,
+        "rooms": 7,
+        "garage_cars": 2.0,
+        "garage_area_sqft": 527.0,
+        "basement_area_sqft": 1074.0,
+        "neighborhood": "Gilbert",
+        "building_type": "1Fam",
+        "house_style": "2Story",
+        "kitchen_quality": "Gd",
+        "central_air": "Y"
+      },
+      "status": 200,
+      "response": {
+        "property_id": 9999999999,
+        "predicted_price_usd": 257299.74,
+        "cold_start": true,
+        "unknown_categories": [],
+        "fallback_used": false,
+        "model": "catboost_default"
+      },
+      "latency_ms": 4.293
+    },
+    {
+      "name": "changed_context",
+      "request": {
+        "property_id": 527108030,
+        "living_area_sqft": 3096.0,
+        "lot_area_sqft": 13128,
+        "year_built": 2005,
+        "overall_quality": 8,
+        "overall_condition": 5,
+        "full_bath": 2,
+        "half_bath": 1,
+        "bedrooms": 4,
+        "rooms": 7,
+        "garage_cars": 2.0,
+        "garage_area_sqft": 527.0,
+        "basement_area_sqft": 1074.0,
+        "neighborhood": "Gilbert",
+        "building_type": "1Fam",
+        "house_style": "2Story",
+        "kitchen_quality": "Gd",
+        "central_air": "Y"
+      },
+      "status": 200,
+      "response": {
+        "property_id": 527108030,
+        "predicted_price_usd": 302933.22,
+        "cold_start": false,
+        "unknown_categories": [],
+        "fallback_used": false,
+        "model": "catboost_default"
+      },
+      "latency_ms": 4.555
+    },
+    {
+      "name": "unknown_neighborhood",
+      "request": {
+        "property_id": 527108030,
+        "living_area_sqft": 2064,
+        "lot_area_sqft": 13128,
+        "year_built": 2005,
+        "overall_quality": 8,
+        "overall_condition": 5,
+        "full_bath": 2,
+        "half_bath": 1,
+        "bedrooms": 4,
+        "rooms": 7,
+        "garage_cars": 2.0,
+        "garage_area_sqft": 527.0,
+        "basement_area_sqft": 1074.0,
+        "neighborhood": "NewNeighborhood",
+        "building_type": "1Fam",
+        "house_style": "2Story",
+        "kitchen_quality": "Gd",
+        "central_air": "Y"
+      },
+      "status": 200,
+      "response": {
+        "property_id": 527108030,
+        "predicted_price_usd": 276636.92,
+        "cold_start": false,
+        "unknown_categories": [
+          "neighborhood"
+        ],
+        "fallback_used": false,
+        "model": "catboost_default"
+      },
+      "latency_ms": 4.245
+    },
+    {
+      "name": "invalid_area",
+      "request": {
+        "property_id": 527108030,
+        "living_area_sqft": -1,
+        "lot_area_sqft": 13128,
+        "year_built": 2005,
+        "overall_quality": 8,
+        "overall_condition": 5,
+        "full_bath": 2,
+        "half_bath": 1,
+        "bedrooms": 4,
+        "rooms": 7,
+        "garage_cars": 2.0,
+        "garage_area_sqft": 527.0,
+        "basement_area_sqft": 1074.0,
+        "neighborhood": "Gilbert",
+        "building_type": "1Fam",
+        "house_style": "2Story",
+        "kitchen_quality": "Gd",
+        "central_air": "Y"
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "greater_than",
+            "loc": [
+              "body",
+              "living_area_sqft"
+            ],
+            "msg": "Input should be greater than 0",
+            "input": -1,
+            "ctx": {
+              "gt": 0.0
+            }
+          }
+        ]
+      },
+      "latency_ms": 1.413
+    }
+  ]
+}

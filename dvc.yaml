@@ -1,0 +1,35 @@
+stages:
+  export_data:
+    cmd: python scripts/export_data.py
+    deps:
+      - scripts/export_data.py
+      - src/data.py
+      - results/etl.json
+      - data/raw/AmesHousing.tsv
+    params: [split]
+    outs: [data/processed]
+    metrics:
+      - results/split.json:
+          cache: false
+  train:
+    cmd: python scripts/train.py
+    deps:
+      - scripts/train.py
+      - src/data.py
+      - data/processed/train.parquet
+      - data/processed/validation.parquet
+    params: [model]
+    outs: [models]
+    metrics:
+      - results/training.json:
+          cache: false
+  evaluate:
+    cmd: python scripts/evaluate.py
+    deps:
+      - scripts/evaluate.py
+      - src/data.py
+      - models
+      - data/processed/test.parquet
+    metrics:
+      - results/metrics.json:
+          cache: false

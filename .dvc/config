@@ -1,0 +1,5 @@
+[core]
+    remote = minio
+['remote "minio"']
+    url = s3://lab9-dvc/cache
+    endpointurl = http://minio:9000

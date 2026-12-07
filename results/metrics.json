@@ -1,0 +1,22 @@
+{
+  "test_year": 2010,
+  "test_rows": 341,
+  "selected_on_validation": "catboost_default",
+  "metrics": {
+    "median": {
+      "MAE_USD": 52423.52785923754,
+      "RMSE_USD": 75285.82386280222,
+      "MAPE_percent": 35.6207993093593
+    },
+    "catboost_default": {
+      "MAE_USD": 14823.63426268866,
+      "RMSE_USD": 21891.899979202874,
+      "MAPE_percent": 10.167639738163112
+    },
+    "catboost_tuned": {
+      "MAE_USD": 14793.233899148727,
+      "RMSE_USD": 21586.705701068975,
+      "MAPE_percent": 10.374721129319736
+    }
+  }
+}

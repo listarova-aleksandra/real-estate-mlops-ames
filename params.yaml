@@ -1,0 +1,9 @@
+split:
+  train_end: 2008
+  validation_year: 2009
+  test_year: 2010
+model:
+  seed: 42
+  iterations: 400
+  trials: 6
+  thread_count: 2

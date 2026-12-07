@@ -1,0 +1,7 @@
+.git
+.dvc
+.env
+data
+models
+results
+logs

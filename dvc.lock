@@ -1,0 +1,98 @@
+schema: '2.0'
+stages:
+  export_data:
+    cmd: python scripts/export_data.py
+    deps:
+    - path: data/raw/AmesHousing.tsv
+      hash: md5
+      md5: c2997eb69ab4bf946b9fbdb7e6805e36
+      size: 960807
+    - path: results/etl.json
+      hash: md5
+      md5: aa4dbf066ef1bce824d5156122bdd746
+      size: 175
+    - path: scripts/export_data.py
+      hash: md5
+      md5: ed7aee3921309687584b3ef06b1ed396
+      size: 1265
+    - path: src/data.py
+      hash: md5
+      md5: f7babfbcb331a4dcbf3a6182ce7801ca
+      size: 1645
+    params:
+      params.yaml:
+        split:
+          train_end: 2008
+          validation_year: 2009
+          test_year: 2010
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 42d3441d0c93299f433bf3ec6e1a5682.dir
+      size: 127414
+      nfiles: 3
+    - path: results/split.json
+      hash: md5
+      md5: d36ad74d95daaf5f8f8ccd042739dbe0
+      size: 107
+  train:
+    cmd: python scripts/train.py
+    deps:
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: b4ef4f6b0501db0e34cba96c3c4e3297
+      size: 68581
+    - path: data/processed/validation.parquet
+      hash: md5
+      md5: b66899553cc55fb474f68331473a6cf3
+      size: 33858
+    - path: scripts/train.py
+      hash: md5
+      md5: 1b38182f03c37a3a823163571cfd37c6
+      size: 5313
+    - path: src/data.py
+      hash: md5
+      md5: f7babfbcb331a4dcbf3a6182ce7801ca
+      size: 1645
+    params:
+      params.yaml:
+        model:
+          seed: 42
+          iterations: 400
+          trials: 6
+          thread_count: 2
+    outs:
+    - path: models
+      hash: md5
+      md5: 31cb82fc42b00c01e66ba2d11b3fff50.dir
+      size: 1395989
+      nfiles: 4
+    - path: results/training.json
+      hash: md5
+      md5: 8532fc4cdab034a876aced57bb12d860
+      size: 498
+  evaluate:
+    cmd: python scripts/evaluate.py
+    deps:
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: 2a089989affa509311414e36b7592362
+      size: 24975
+    - path: models
+      hash: md5
+      md5: 31cb82fc42b00c01e66ba2d11b3fff50.dir
+      size: 1395989
+      nfiles: 4
+    - path: scripts/evaluate.py
+      hash: md5
+      md5: 00a0adc60c662a41df15e4027843f54b
+      size: 1391
+    - path: src/data.py
+      hash: md5
+      md5: f7babfbcb331a4dcbf3a6182ce7801ca
+      size: 1645
+    outs:
+    - path: results/metrics.json
+      hash: md5
+      md5: 6fb9890fbe1e88af8f3f42efc0dc613d
+      size: 540

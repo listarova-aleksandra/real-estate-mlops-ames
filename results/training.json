@@ -1,0 +1,21 @@
+{
+  "selected": "catboost_default",
+  "engineered": false,
+  "run_ids": {
+    "median": "869ca5dcc41540dbbe5623c5233feb53",
+    "catboost_default": "6e164175b0a642b8843baad67ed23506",
+    "catboost_tuned": "56cba87e03904c25b245df5a07ff868a"
+  },
+  "validation_MAE_USD": {
+    "median": 56861.38271604938,
+    "catboost_default": 15404.246556340306,
+    "catboost_tuned": 15461.515220537147
+  },
+  "registered_version": "1",
+  "train_years": [
+    2006,
+    2007,
+    2008
+  ],
+  "currency": "USD"
+}

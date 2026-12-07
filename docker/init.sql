@@ -1,0 +1,2 @@
+CREATE DATABASE airflow OWNER lab9;
+CREATE DATABASE mlflow OWNER lab9;

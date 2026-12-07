@@ -1,0 +1,7 @@
+{
+  "train": 1941,
+  "validation": 648,
+  "test": 341,
+  "test_used_for_tuning": false,
+  "id_overlap": 0
+}
